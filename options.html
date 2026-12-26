@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button options</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--blue:#3da5ff}*{box-sizing:border-box}
+body{margin:0;background:#07080a;color:#f2f3f5;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+section{position:relative;text-align:center;padding-bottom:44px;border-bottom:1px solid #24262b;overflow:hidden;background:radial-gradient(ellipse 74% 78% at 50% 0,rgb(61 165 255/.28),rgb(61 165 255/.08) 48%,transparent 76%)}
+section:nth-child(odd){border-right:1px solid #24262b}
+.notch{display:block;width:100%;height:170px}
+.notch g path{fill:none;stroke:var(--blue)}
+h1{margin:0;font-size:56px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+section>p{margin:12px auto 34px;font-size:19px;color:#d5d8de;max-width:34ch;text-wrap:balance}
+h2{margin:44px 0 4px;font-size:18px;font-weight:650}small{display:block;font-size:15px;color:#a9adb5;padding:0 20px}
+.b{position:relative;display:inline-block;cursor:pointer}
+.b b{position:relative;z-index:1;display:grid;place-items:center;height:54px;padding:0 32px;border-radius:27px;background:#fff;color:#000;font-weight:650;font-size:18px}
+.dark b{background:#000;color:#fff}
+.o1 b{box-shadow:0 0 5px var(--blue),0 0 26px rgb(61 165 255/.55)}
+/* the notch's outline, scaled */
+.o2 b{box-shadow:0 0 0 2px var(--blue),0 0 6px 2px var(--blue),0 0 24px 3px rgb(61 165 255/.6)}
+/* comet: dots following the outline, each a little later, smaller and dimmer than the one ahead */
+.comet i{position:absolute;left:0;top:0;border-radius:50%;offset-rotate:0deg;animation:lap 4.5s linear infinite}
+@keyframes lap{from{offset-distance:0%}to{offset-distance:100%}}
+.o3 b{box-shadow:0 0 14px rgb(61 165 255/.35)}
+.o4 b{box-shadow:0 0 0 1.5px rgb(61 165 255/.38),0 0 14px rgb(61 165 255/.25)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}section:nth-child(odd){border-right:0}h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.comet i{display:none}.comet b{box-shadow:0 0 5px var(--blue),0 0 26px rgb(61 165 255/.55)}}
+</style></head><body><main id="m"></main>
+<script>
+{
+const shape=(cx,w,h,t,b)=>{const l=cx-w/2,r=cx+w/2;return `M${l} 0Q${l+t} 0 ${l+t} ${t}V${h-b}Q${l+t} ${h} ${l+t+b} ${h}H${r-t-b}Q${r-t} ${h} ${r-t} ${h-b}V${t}Q${r-t} 0 ${r} 0Z`};
+const d=shape(300,410,66,12,21);
+const notch=`<svg class="notch" viewBox="50 0 500 170" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g><path d="${d}" stroke-width="22" opacity=".6" style="filter:blur(15px)"/><path d="${d}" stroke-width="9" style="filter:blur(3.5px)"/><path d="${d}" stroke-width="6"/></g><path d="${d}"/></svg>`;
+document.getElementById("m").innerHTML=[
+ ["o1","1. Soft halo","Steady. This is the button that’s live now."],
+ ["o2 dark","2. Mini notch","Steady. Black like the notch, with the same outline."],
+ ["o3 comet","3. Comet on white","A short streak of light circles the button."],
+ ["o4 dark comet","4. Comet on black","The same streak, on a black button with a faint outline."],
+].map(([c,n,t])=>`<section>${notch}<h1>Penumbra</h1><p>An AI assistant that lives in your Mac’s notch and builds its own tabs.</p><span class="b ${c}"><b>Download for Mac</b></span><h2>${n}</h2><small>${t}</small></section>`).join("");
+for(const el of document.querySelectorAll(".comet")){
+ const w=el.offsetWidth,h=el.offsetHeight,r=h/2,p=`path("M${w/2} 0H${w-r}A${r} ${r} 0 0 1 ${w-r} ${h}H${r}A${r} ${r} 0 0 1 ${r} 0Z")`;
+ const add=(size,color,alpha,delay)=>{const i=document.createElement("i");i.style.cssText=`width:${size}px;height:${size}px;offset-path:${p};opacity:${alpha};background:radial-gradient(closest-side,${color},transparent);animation-delay:${-20+delay}s`;el.prepend(i)};
+ // Brightest a little behind the front, fading in quickly and out slowly, so neither end has an edge.
+ const N=64;
+ for(let k=0;k<N;k++){const x=k/N,f=Math.min(1,x/.22)**2*(3-2*Math.min(1,x/.22))*(1-x)**1.6;
+  add(30,"rgb(61 165 255/.6)",.3*f,k*.026);add(13,"rgb(61 165 255/.9)",.5*f,k*.026);add(5,"#cfe8ff 45%",Math.min(1,1.3*f),k*.026);}
+}
+}
+</script></body></html>
