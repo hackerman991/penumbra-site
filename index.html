@@ -40,9 +40,9 @@ a.btn{position:relative;padding:0;background:none}
 .btn .face{position:relative;display:grid;place-items:center;min-height:54px;padding:0 32px;border-radius:27px;background:#fff}
 .btn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .btn rect{width:100%;height:100%;fill:none;stroke:var(--blue)}
-.btn .run{stroke-linecap:round;animation:lap 3.6s linear infinite}
+.btn .run{stroke-linecap:round;animation:lap 5s linear infinite}
 @keyframes lap{to{stroke-dashoffset:-100}}
-a.btn:hover .run{animation-duration:1.8s}
+a.btn:hover .run{animation-duration:2.5s}
 .btn[aria-disabled]{background:var(--card);color:var(--soft);cursor:default}
 .fine{margin:18px auto 0;font-size:15px;color:var(--soft)}.fine a{color:#fff}
 
@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
  #panel{padding-inline:26px}.talk{grid-template-columns:44px minmax(0,1fr);gap:14px}.orb{width:44px;height:44px}
 }
 @media(max-width:480px){.tabs svg{display:none}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.btn .run{stroke-dasharray:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.btn .run{display:none}}
 </style>
 </head>
 <body>
@@ -239,8 +239,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
   if (DOWNLOAD_URL) {
     const a = document.createElement("a");
     a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL;
-    const lap = (width, dash, blur) => `<rect class="run" rx="27" pathLength="100" stroke-width="${width}" stroke-dasharray="${dash} ${100 - dash}"${blur ? ` style="filter:blur(${blur}px)"` : ""}/>`;
-    a.innerHTML = `<svg aria-hidden="true"><rect rx="27" stroke-width="3" opacity=".6"/>${lap(8, 34, 5)}${lap(4, 32, 1.2)}${lap(3.5, 30)}</svg><span class="face">Download for Mac</span>`;
+    // The notch's own glow at this size: a wide soft bloom, a tight one, and a bright edge. A brighter patch of light drifts around it.
+    const light = (width, blur, more = "") => `<rect rx="27" stroke-width="${width}" style="filter:blur(${blur}px)"${more}/>`;
+    a.innerHTML = `<svg aria-hidden="true">${light(20, 12, ' opacity=".6"')}${light(14, 9, ' class="run" opacity=".6" pathLength="100" stroke-dasharray="24 76"')}${light(8, 3)}${light(4.5, .5)}</svg><span class="face">Download for Mac</span>`;
     document.getElementById("note").prepend("Version 1.0, 124 MB. ");
     document.getElementById("download").replaceWith(a);
   }
