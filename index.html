@@ -35,7 +35,13 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}b{font-weigh
 .hero h1{margin-top:4px}
 .lede{margin:14px auto 0;font-size:clamp(18px,2.2vw,21px);max-width:38ch;color:#d5d8de;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:30px;padding:0 32px;border-radius:27px;background:#fff;color:#000;font-weight:650;font-size:18px;text-decoration:none;transition:box-shadow .2s}
-a.btn{box-shadow:0 0 5px var(--blue),0 0 26px rgb(61 165 255/.55)}a.btn:hover{box-shadow:0 0 8px var(--blue),0 0 44px rgb(61 165 255/.85)}
+/* black like the notch, with a comet of light circling the outline */
+a.btn{position:relative;padding:0;background:none}
+.btn b{position:relative;z-index:1;display:grid;place-items:center;height:54px;padding:0 32px;border-radius:27px;background:#000;font-weight:650;box-shadow:0 0 0 1.5px rgb(61 165 255/.38),0 0 14px rgb(61 165 255/.25);transition:box-shadow .2s}
+a.btn:hover b{box-shadow:0 0 0 1.5px rgb(61 165 255/.75),0 0 22px rgb(61 165 255/.5)}
+.btn i{position:absolute;left:0;top:0;border-radius:50%;offset-rotate:0deg;pointer-events:none;animation:lap 4.5s linear infinite}
+.btn.away i{animation-play-state:paused}
+@keyframes lap{from{offset-distance:0%}to{offset-distance:100%}}
 .btn[aria-disabled]{background:var(--card);color:var(--soft);cursor:default}
 .fine{margin:18px auto 0;font-size:15px;color:var(--soft)}.fine a{color:#fff}
 
@@ -97,7 +103,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
  #panel{padding-inline:26px}.talk{grid-template-columns:44px minmax(0,1fr);gap:14px}.orb{width:44px;height:44px}
 }
 @media(max-width:480px){.tabs svg{display:none}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.btn i{display:none}a.btn b{box-shadow:0 0 0 1.5px var(--blue),0 0 18px rgb(61 165 255/.5)}}
 </style>
 </head>
 <body>
@@ -231,9 +237,25 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
   const DOWNLOAD_URL = "https://github.com/hackerman991/penumbra-site/releases/latest/download/Penumbra.dmg";
   if (DOWNLOAD_URL) {
     const a = document.createElement("a");
-    a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL; a.textContent = "Download for Mac";
+    a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL; a.innerHTML = "<b>Download for Mac</b>";
     document.getElementById("note").prepend("Version 1.0, 124 MB. ");
     document.getElementById("download").replaceWith(a);
+
+    // The comet: dots following the outline, brightest just behind the front, so neither end has an edge.
+    const w = a.offsetWidth, h = a.offsetHeight, r = h / 2, N = 64;
+    const path = `path("M${w / 2} 0H${w - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 ${r} 0Z")`;
+    const dot = (size, color, alpha, k) => {
+      const i = document.createElement("i");
+      i.style.cssText = `width:${size}px;height:${size}px;offset-path:${path};opacity:${alpha};background:radial-gradient(closest-side,${color},transparent);animation-delay:${k * .026 - 20}s`;
+      a.prepend(i);
+    };
+    for (let k = 0; k < N; k++) {
+      const x = k / N, rise = Math.min(1, x / .22), f = rise * rise * (3 - 2 * rise) * (1 - x) ** 1.6;
+      dot(30, "rgb(61 165 255/.6)", .3 * f, k);
+      dot(13, "rgb(61 165 255/.9)", .5 * f, k);
+      dot(5, "#cfe8ff 45%", Math.min(1, 1.3 * f), k);
+    }
+    new IntersectionObserver(([e]) => a.classList.toggle("away", !e.isIntersecting)).observe(a);
   }
 }
 {
