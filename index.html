@@ -6,82 +6,137 @@
 <title>Penumbra for Mac</title>
 <meta name="description" content="An AI assistant that lives in your Mac's notch. Private alpha.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1c1238">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffb49a'/%3E%3Ccircle cx='19' cy='14' r='11' fill='%231c1238'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233da5ff'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--ink:#1c1238;--soft:#5a5070;--paper:#fff8f4;--peach:#ffb49a;--plum:#1c1238;--line:#e9d9d3}
+/* Colors, shape and glow are the app's own: AssistantState.color, NotchShape and GlowOutline. */
+@property --g{syntax:"<color>";inherits:true;initial-value:#3da5ff}
+:root{color-scheme:dark;--blue:#3da5ff;--white:#fff;--amber:#ffc21f;--green:#1dff7a;--pink:#ff3db4;--red:#ff3344;--soft:#a9adb5;--card:#1c1c1c;--line:rgb(255 255 255/.12)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:19px;line-height:1.3;letter-spacing:0}
-p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid #7a4dff;outline-offset:3px;border-radius:6px}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;background:#07080a}
+body{margin:0;background:#07080a;color:#f2f3f5;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:650;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,76px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:18px;line-height:1.35;letter-spacing:-.005em}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}b{font-weight:600;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:8px}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 
-/* first screen: the notch, casting a penumbra */
-.hero{position:relative;overflow:hidden;color:#fff6f1;text-align:center;background:linear-gradient(#1c1238 0%,#43205f 42%,#a8486f 74%,#ffb49a 100%);padding-bottom:clamp(64px,10vw,120px)}
-.hero svg{display:block;width:100%;height:clamp(230px,36vw,400px)}
-.hero h1{margin-top:clamp(12px,2vw,24px)}
-.hero p{margin:16px auto 0;font-size:clamp(17px,2vw,20px);max-width:44ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:28px;padding:0 30px;border-radius:27px;background:#fff8f4;color:#1c1238;font-weight:650;font-size:18px;text-decoration:none}
-a.btn:hover{background:#ffe3d7}
-.btn[aria-disabled]{background:#1c1238;color:#fff6f1;cursor:default}
-.hero .fine{margin-top:16px;font-size:15px;color:#1c1238;font-weight:500}
-.hero .fine a{font-weight:650}
+.hero{--g:var(--blue);position:relative;text-align:center;padding-bottom:clamp(44px,5vw,64px);background:radial-gradient(ellipse 74% 78% at 50% 0,color-mix(in srgb,var(--g) 30%,transparent),color-mix(in srgb,var(--g) 9%,transparent) 48%,transparent 76%);transition:--g .6s ease}
+.stage{position:relative;height:clamp(190px,25vw,250px)}
+#art{position:absolute;inset:0 0 auto;width:100%;height:420px;z-index:2;pointer-events:none;overflow:hidden}
+#art .glow path{fill:none;stroke:var(--g)}
+#glow{transition:opacity .25s}
+#glow.off{opacity:0}
+#breath.pulse{animation:breath 1.8s ease-in-out infinite}
+@keyframes breath{50%{opacity:.45}}
+#rim{fill:none;stroke:url(#catch)}
+#notch{position:absolute;z-index:3;top:0;left:50%;translate:-50% 0;background:none;border:0;padding:0;cursor:pointer;border-radius:0 0 24px 24px}
+#say{position:absolute;left:0;right:0;bottom:22px;font-size:16px;font-weight:500;color:color-mix(in srgb,var(--g) 72%,#fff);max-width:none}
+.hero h1{margin-top:4px}
+.lede{margin:14px auto 0;font-size:clamp(18px,2.2vw,21px);max-width:38ch;color:#d5d8de;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:30px;padding:0 32px;border-radius:27px;background:#fff;color:#000;font-weight:650;font-size:18px;text-decoration:none;transition:box-shadow .2s}
+a.btn{box-shadow:0 0 5px var(--blue),0 0 26px rgb(61 165 255/.55)}a.btn:hover{box-shadow:0 0 8px var(--blue),0 0 44px rgb(61 165 255/.85)}
+.btn[aria-disabled]{background:var(--card);color:var(--soft);cursor:default}
+.fine{margin:18px auto 0;font-size:15px;color:var(--soft)}.fine a{color:#fff}
 
-section{padding-block:clamp(48px,7vw,88px)}
-section>.wrap>p:first-of-type{margin-top:12px;color:var(--soft)}
-.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 0;padding:0;list-style:none}
-.need li{border-top:2px solid var(--ink);padding-top:14px}.need p{margin-top:6px;color:var(--soft);font-size:16px}
-.install{background:#ffe3d7}
-.steps{margin:36px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;grid-auto-flow:row}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
-.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff6f1;display:grid;place-items:center;font-weight:650}
-.steps p{margin-top:4px}
-.why{margin-top:44px;padding:24px 28px;background:var(--paper);border-radius:18px}.why p{margin-top:8px}
-.sub{margin-top:44px}.tour{margin:14px 0 0;padding-left:1.4em;max-width:68ch}.tour li{padding:5px 0 5px 6px}.tour li::marker{font-weight:650}
+/* the open notch */
+#panel{position:absolute;z-index:4;top:0;left:50%;translate:-50% 0;text-align:left;padding:10px 36px 18px;visibility:hidden;opacity:0;transition:opacity .12s,visibility 0s .12s;font-size:14px;line-height:1.45}
+#panel.on{visibility:visible;opacity:1;transition:opacity .22s .12s}
+.ears{display:flex;justify-content:flex-end;gap:8px;height:28px}.ears i{width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.ears svg{width:13px;height:13px}.ears .off{opacity:.45}#panel svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#panel .solid{fill:currentColor}
+.tabs svg{width:12px;height:12px;margin-right:6px;vertical-align:-1.5px}
+.tabs{display:flex;gap:6px;margin-top:6px}.tabs span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font-size:12px;font-weight:500;padding:5px 10px;border-radius:20px;background:rgb(255 255 255/.07);color:rgb(255 255 255/.7)}
+.tabs .sel{background:rgb(255 255 255/.17);color:#fff;font-weight:600}
+.tabs .new{color:#fff;box-shadow:0 0 0 1.5px var(--blue),0 0 4px var(--blue),0 0 11px rgb(61 165 255/.6)}
+.tabs{overflow:visible;padding:0 2px}
+.talk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;margin-top:34px}
+.orb{width:64px;height:64px;border-radius:50%;background:var(--blue);box-shadow:0 0 6px var(--blue),0 0 20px rgb(61 165 255/.6)}
+.on .orb{animation:bloom .6s ease-out}@keyframes bloom{from{box-shadow:0 0 30px var(--blue),0 0 90px var(--blue);opacity:.3}}
+.talk p+p{margin-top:8px}.me{width:fit-content;margin-left:auto;background:#242424;color:#fff;padding:5px 11px;border-radius:10px}.it{color:#dcdcdc}
+.box{margin-top:12px;padding:7px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:#8d8d8d}
+
+section{padding-block:clamp(34px,4.6vw,60px)}
+.intro{margin-top:12px;color:var(--soft)}
+.states{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 20px;margin:38px 0 0;padding:0;list-style:none;text-align:center}
+.states svg{display:block;width:100%;max-width:190px;margin:0 auto;overflow:visible;clip-path:inset(0 -30px -30px)}.states path{fill:none;stroke:var(--g)}.states path:last-child{fill:#000;stroke:none}
+.states .pulse{animation:breath 1.2s ease-in-out 8}
+.states h3{margin-top:2px;font-size:17px}.states p{margin:3px auto 0;font-size:15px;line-height:1.45;color:var(--soft);max-width:20ch}
+
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0;padding:0;list-style:none}
+.need li,.card{background:#121315;border:1px solid var(--line);border-radius:18px;padding:22px 24px}.need p,.card p{margin-top:6px;color:var(--soft);font-size:16px}
+
+/* a section hanging from the top like the notch, outlined in its glow */
+.hang{position:relative;background:#000;border-radius:0 0 36px 36px;padding:clamp(36px,5vw,60px) clamp(22px,5vw,60px);box-shadow:0 0 0 2px var(--blue),0 0 6px 1px var(--blue),0 0 34px 2px rgb(61 165 255/.5);clip-path:inset(0 -80px -80px)}
+#install{padding-block:clamp(16px,2.4vw,32px) clamp(40px,5vw,68px)}
+.steps{margin:34px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#fff;display:grid;place-items:center;font-weight:600}
+.steps .key::before{background:var(--blue);border-color:var(--blue);color:#000;box-shadow:0 0 5px var(--blue),0 0 20px rgb(61 165 255/.6)}
+.steps p{margin-top:3px;color:var(--soft);font-size:16px}
+.why{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}.why p{margin-top:6px;color:var(--soft)}
+
+.sub{margin-top:52px;font-size:22px}
+.tour{margin:14px 0 0;padding-left:1.4em;max-width:70ch;color:var(--soft)}.tour li{padding:6px 0 6px 6px}.tour li::marker{font-weight:600;color:#fff}
 .opts{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
-.opts th,.opts td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
-.opts thead th{font-size:15px;color:var(--soft);font-weight:500}.opts tbody th{font-weight:650}
-.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}.after p{margin-top:8px}
-.help{background:var(--plum);color:#fff6f1}
-.help dl{margin:32px 0 0;display:grid;gap:22px}.help dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-top:20px;border-top:1px solid #4b3d72}
-.help dt{font-weight:650}.help dd{margin:0;color:#e4d9ee}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.two p{margin-top:12px}
-.paths{margin:12px 0 0;padding-left:1.2em}.paths li{padding:3px 0}
-code{font:15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.opts th,.opts td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}.opts td{color:var(--soft)}
+.opts thead th{font-size:15px;color:var(--soft);font-weight:500}.opts tbody th{font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.help{margin:30px 0 0}.help div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:18px 0;border-top:1px solid var(--line)}
+.help dt{font-weight:600}.help dd{margin:0;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.two p{margin-top:12px;color:var(--soft)}
+.paths{margin:12px 0 0;padding-left:1.2em;color:var(--soft)}.paths li{padding:3px 0}
+code{font:15px ui-monospace,Menlo,monospace;color:#f2f3f5;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.states{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){
- .need,.steps,.after,.two{grid-template-columns:minmax(0,1fr)}.two{gap:36px}
- .help dl div{grid-template-columns:minmax(0,1fr);gap:6px}
- .opts thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .opts,.opts tbody{display:block}
- .opts tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.opts th,.opts td{display:block;border:0;padding:0}.opts td{color:var(--soft)}
+ .need,.steps,.pair,.two{grid-template-columns:minmax(0,1fr)}.two{gap:40px}
+ .hang{margin-inline:-6px}
+ .help div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .opts thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.opts,.opts tbody{display:block}
+ .opts tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.opts th,.opts td{display:block;border:0;padding:0}
+ #panel{padding-inline:26px}.talk{grid-template-columns:44px minmax(0,1fr);gap:14px}.orb{width:44px;height:44px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:480px){.tabs svg{display:none}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="g" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd9c4" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9f8a" stop-opacity=".45"/><stop offset="1" stop-color="#a8486f" stop-opacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="600" cy="20" rx="520" ry="370" fill="url(#g)"/>
-    <ellipse cx="600" cy="0" rx="330" ry="215" fill="#43205f" opacity=".28"/>
-    <ellipse cx="600" cy="0" rx="275" ry="180" fill="#2c1748" opacity=".5"/>
-    <rect width="1200" height="30" fill="#120a26"/>
-    <path d="M428 30c14 0 22 8 22 22v62c0 24 14 38 38 38h224c24 0 38-14 38-38V52c0-14 8-22 22-22z" fill="#120a26"/>
-    <circle cx="600" cy="15" r="5" fill="#2f2352"/>
-    <g fill="none" stroke-linecap="round" stroke-width="9">
-      <path d="M494 78h120" stroke="#ffb49a"/><path d="M494 104h190" stroke="#6d5b99"/>
-    </g>
-    <circle cx="694" cy="78" r="12" fill="#ffb49a"/><circle cx="698" cy="75" r="9" fill="#120a26"/>
-  </svg>
+<header class="hero" id="hero">
+  <div class="stage" id="stage">
+    <svg id="art" aria-hidden="true">
+      <defs>
+        <linearGradient id="catch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+        <filter id="far" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="17"/></filter>
+        <filter id="near" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <g class="glow" id="glow"><g id="breath">
+        <path stroke-width="26" opacity=".6" filter="url(#far)"/><path stroke-width="10" filter="url(#near)"/><path stroke-width="7"/>
+      </g></g>
+      <path id="body"/><path id="rim"/>
+    </svg>
+    <button id="notch" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open the notch to see an example"></button>
+    <div id="panel">
+      <div class="ears" aria-hidden="true">
+        <i><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="3" stroke-width="2.4"/><path stroke-width="2" d="M7 1.2v1.4M7 11.4v1.4M1.2 7h1.4M11.4 7h1.4M2.9 2.9l1 1M10.1 10.1l1 1M2.9 11.1l1-1M10.1 3.9l1-1"/></svg></i>
+        <i class="off"><svg viewBox="0 0 14 14"><rect class="solid" x="3.2" y="3.2" width="7.6" height="7.6" rx="1"/></svg></i>
+        <i><svg viewBox="0 0 14 14"><path stroke-width="1.9" d="M7 2.5v9M2.5 7h9"/></svg></i>
+      </div>
+      <div class="tabs">
+        <span class="sel"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="solid" d="M2.5 2h9q1 0 1 1v5.5q0 1-1 1H7l-3 2.8V9.5H2.5q-1 0-1-1V3q0-1 1-1Z"/></svg>Assistant</span>
+        <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="solid" cx="4.3" cy="10.8" r="1.7"/><path d="M6 10.800V2.500l4.500-1v2.600L6 5.1"/></svg>Now playing</span>
+        <span class="new"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 11h6a2.400 2.400 0 0 0 .4-4.800A3.600 3.600 0 0 0 3.500 6.500 2.300 2.300 0 0 0 4 11Z"/></svg>Paris weather</span>
+      </div>
+      <div class="talk"><div class="orb"></div><div>
+        <p class="me">Make me a tab that shows the weather in Paris</p>
+        <p class="it">Done. Your new tab is glowing above.</p>
+        <div class="box">Ask Penumbra…</div>
+      </div></div>
+    </div>
+    <p id="say" aria-hidden="true">&nbsp;</p>
+  </div>
   <div class="wrap">
     <h1>Penumbra</h1>
-    <p>An AI assistant that lives in your Mac’s notch and builds its own tabs.</p>
+    <p class="lede">An AI assistant that lives in your Mac’s notch and builds its own tabs.</p>
     <span class="btn" id="download" role="link" aria-disabled="true">Download coming soon</span>
     <p class="fine" id="note">Private alpha for friends. <a href="#install">See how to install it</a></p>
   </div>
@@ -89,8 +144,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 
 <main>
 <section><div class="wrap">
+  <h2>The glow tells you what it’s doing</h2>
+  <p class="intro">While the notch is closed, its outline lights up. Check the color and carry on with your work.</p>
+  <ul class="states" id="states"></ul>
+</div></section>
+
+<section><div class="wrap">
   <h2>Check your Mac first</h2>
-  <p>Open the Apple menu &gt; <b>About This Mac</b>. You need all three of these.</p>
+  <p class="intro">Open the Apple menu &gt; <b>About This Mac</b>. You need all three of these.</p>
   <ul class="need">
     <li><h3>An Apple chip</h3><p>M1 or later. Intel Macs won’t work.</p></li>
     <li><h3>macOS 27 or later</h3><p>To update, go to System Settings &gt; General &gt; Software Update.</p></li>
@@ -98,28 +159,24 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
   </ul>
 </div></section>
 
-<section class="install" id="install"><div class="wrap">
+<section id="install"><div class="wrap"><div class="hang">
   <h2>Install it</h2>
-  <p>Your Mac will block Penumbra the first time you open it. That’s expected, and these steps get you past it.</p>
+  <p class="intro">Your Mac will block Penumbra the first time you open it. That’s expected, and these steps get you past it.</p>
   <ol class="steps">
     <li><div><h3>Download Penumbra</h3><p>Use the button on this page, and only if Aarush sent you here.</p></div></li>
     <li><div><h3>Move it to Applications</h3><p>Open the downloaded file and drag <b>Penumbra</b> into your <b>Applications</b> folder.</p></div></li>
     <li><div><h3>Try to open it</h3><p>In <b>Applications</b>, double-click <b>Penumbra</b>. Your Mac will show a warning.</p></div></li>
     <li><div><h3>Click Done</h3><p>Don’t click <b>Move to Trash</b>.</p></div></li>
     <li><div><h3>Open Privacy &amp; Security</h3><p>Go to the Apple menu &gt; <b>System Settings</b> &gt; <b>Privacy &amp; Security</b>, then scroll down to <b>Security</b>.</p></div></li>
-    <li><div><h3>Click Open Anyway</h3><p>It’s next to the message about Penumbra, and only stays for about an hour after step 3.</p></div></li>
+    <li class="key"><div><h3>Click Open Anyway</h3><p>It’s next to the message about Penumbra, and only stays for about an hour after step 3.</p></div></li>
     <li><div><h3>Enter your Mac password</h3><p>If the warning appears once more, click <b>Open</b>. After that, Penumbra opens normally.</p></div></li>
   </ol>
   <div class="why"><h3>Why does my Mac block it?</h3><p>Apple checks apps from developers in its paid program, and this early version hasn’t been through that check. Your Mac can’t vouch for it, so you’re trusting Aarush instead. Only do this for apps from someone you know.</p></div>
-</div></section>
+</div></div></section>
 
 <section><div class="wrap">
   <h2>Set it up</h2>
-  <p>Penumbra has no Dock icon. Move your pointer up to the notch, or press <b>Control-Option-Space</b>, and it opens. A short tour starts the first time, and you can skip it.</p>
-  <div class="after">
-    <div><h3>You don’t need an account or a key</h3><p>By default, Penumbra uses the AI built into your Mac, and your questions stay there. You can add more later in Penumbra’s settings.</p></div>
-    <div><h3>You choose what it can use</h3><p>Your Mac asks before Penumbra can use things like your calendar or see your screen. Say no to anything you don’t want, and change your mind in System Settings &gt; Privacy &amp; Security.</p></div>
-  </div>
+  <p class="intro">Penumbra has no Dock icon. Move your pointer up to the notch, or press <b>Control-Option-Space</b>, and it opens. A short tour starts the first time, and you can skip it.</p>
   <h3 class="sub">What the tour shows you</h3>
   <ol class="tour">
     <li><b>Meet Penumbra.</b> How to open the notch.</li>
@@ -131,6 +188,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
     <li><b>You’re set.</b> A list of what’s set up, and a button to open Settings.</li>
   </ol>
   <h3 class="sub">Where your questions go</h3>
+  <p class="intro">You don’t need an account or a key. By default, Penumbra uses the AI built into your Mac, and your questions stay there.</p>
   <table class="opts">
     <thead><tr><th scope="col">AI option</th><th scope="col">Cost</th><th scope="col">Where your request goes</th></tr></thead>
     <tbody>
@@ -141,22 +199,26 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
       <tr><th scope="row">Claude, with your own API key</th><td>You pay Anthropic for what you use</td><td>Sent to Anthropic</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:20px">If you connect an online option, don’t use it for anything you want to keep private.</p>
+  <p class="intro">If you connect an online option, don’t use it for anything you want to keep private.</p>
+  <div class="pair">
+    <div class="card"><h3>You choose what it can use</h3><p>Your Mac asks before Penumbra can use things like your calendar or see your screen. Say no to anything you don’t want, and change your mind in System Settings &gt; Privacy &amp; Security.</p></div>
+    <div class="card"><h3>It remembers what you copy</h3><p>Penumbra keeps your clipboard for 24 hours, on your Mac, and skips items marked as passwords. If you use an online option, copied text can be sent there as part of an answer. Turn it off in Penumbra’s Settings &gt; Data &amp; privacy.</p></div>
+  </div>
 </div></section>
 
-<section class="help"><div class="wrap">
+<section><div class="wrap">
   <h2>If something goes wrong</h2>
-  <dl>
+  <dl class="help">
     <div><dt>There’s no Open Anyway button</dt><dd>Double-click Penumbra again, then go straight to Privacy &amp; Security.</dd></div>
     <div><dt>Your Mac says Penumbra is “damaged” or “will damage your computer”</dt><dd>Stop there and send Aarush a screenshot. Don’t try to get around it.</dd></div>
     <div><dt>It opened, but you can’t see it</dt><dd>Move your pointer to the top middle of the screen, or press Control-Option-Space.</dd></div>
-    <div><dt>Anything else</dt><dd>Message Aarush with what you were doing and a screenshot. Hide anything private first.</dd></div>
+    <div><dt>Anything else</dt><dd>In Penumbra’s Settings &gt; Data &amp; privacy, choose <b>Save feedback zip</b>. Send it to Aarush with what you were doing and a screenshot. Hide anything private first.</dd></div>
   </dl>
 </div></section>
 
 <section><div class="wrap two">
-  <div><h2>Update it</h2><p>Penumbra shows a notice in the notch when there’s a new version. Quit Penumbra, download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>. You may need to click <b>Open Anyway</b> and allow permissions again. Your settings and tabs stay.</p></div>
-  <div><h2>Remove it</h2><p>Delete any keys you added in Penumbra’s settings, quit the app, then drag it from <b>Applications</b> to the Trash.</p>
+  <div><h2>Update it</h2><p>Penumbra shows a notice in the notch when there’s a new version.</p><p>Quit Penumbra: click the gear in the notch to open Settings, then press <b>Command-Q</b>. Download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>.</p><p>You’ll need to click <b>Open Anyway</b> again, and maybe allow permissions again. Your settings and tabs stay.</p></div>
+  <div><h2>Remove it</h2><p>Delete any keys you added in Penumbra’s settings, quit it the same way, then drag it from <b>Applications</b> to the Trash.</p>
   <p>To delete its saved data too, open Finder, choose <b>Go</b> &gt; <b>Go to Folder</b>, paste each of these in turn, and move what it finds to the Trash. The second may not exist.</p>
   <ul class="paths"><li><code>~/Library/Application Support/Penumbra</code></li><li><code>~/Library/Application Support/com.aarush.penumbra</code></li><li><code>~/Library/Preferences/com.aarush.penumbra.plist</code></li></ul></div>
 </div></section>
@@ -173,6 +235,92 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
     document.getElementById("note").prepend("Version 1.0, 124 MB. ");
     document.getElementById("download").replaceWith(a);
   }
+}
+{
+  const $ = id => document.getElementById(id);
+  const hero = $("hero"), stage = $("stage"), art = $("art"), glow = $("glow"), breath = $("breath"), notch = $("notch"), panel = $("panel"), say = $("say");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // The app's NotchShape: flat top, flared top corners, rounded bottom corners.
+  const shape = (cx, w, h, t, b) => {
+    const l = cx - w / 2, r = cx + w / 2;
+    return `M${l} 0Q${l + t} 0 ${l + t} ${t}V${h - b}Q${l + t} ${h} ${l + t + b} ${h}H${r - t - b}Q${r - t} ${h} ${r - t} ${h - b}V${t}Q${r - t} 0 ${r} 0Z`;
+  };
+
+  // The colors, in the order the page shows them.
+  $("states").innerHTML = [
+    ["white", "Thinking", "It’s working on your question."],
+    ["amber", "Using a tool", "Checking your calendar, for example."],
+    ["green", "Reply waiting", "Open the notch to read it.", 1],
+    ["pink", "Needs your OK", "It asks before it changes anything.", 1],
+    ["red", "Something failed", "Open the notch to see why."],
+    ["blue", "New tab", "A tab you might want just appeared."],
+  ].map(([c, name, text, pulse]) => {
+    const d = shape(110, 172, 44, 8, 14);
+    return `<li style="--g:var(--${c})"><svg viewBox="0 0 220 84" aria-hidden="true"><g${pulse ? ' class="pulse"' : ""}><path d="${d}" stroke-width="12" opacity=".6" style="filter:blur(9px)"/><path d="${d}" stroke-width="5" style="filter:blur(2px)"/><path d="${d}" stroke-width="3.5"/></g><path d="${d}"/></svg><h3>${name}</h3><p>${text}</p></li>`;
+  }).join("");
+
+  let open = false, now, frame;
+  const closedSize = () => { const k = Math.min(2.4, stage.clientWidth / 200 * .82); return { w: 199 * k, h: 32 * k, t: 6 * k, b: 10 * k }; };
+  const openSize = () => { const w = Math.min(680, stage.clientWidth - 12); panel.style.width = w + "px"; return { w, h: panel.offsetHeight, t: 14, b: 28 }; };
+  const draw = s => {
+    now = s;
+    const d = shape(stage.clientWidth / 2, s.w, s.h, s.t, s.b);
+    art.querySelectorAll("path").forEach(p => p.setAttribute("d", d));
+    $("rim").style.opacity = open ? 1 : 0;
+  };
+  const place = () => {
+    cancelAnimationFrame(frame);
+    const c = closedSize();
+    notch.style.width = c.w + "px"; notch.style.height = c.h + 14 + "px";
+    draw(open ? openSize() : c);
+  };
+  // The app's spring: 0.38 s with a little bounce.
+  const go = to => {
+    cancelAnimationFrame(frame);
+    if (still) return draw(to);
+    const from = now, start = performance.now();
+    const step = time => {
+      const t = Math.max(0, time - start) / 1000, w = 2 * Math.PI / .38, z = .8, wd = w * Math.sqrt(1 - z * z);
+      const x = t > .7 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+      const s = {}; for (const k in to) s[k] = from[k] + (to[k] - from[k]) * x;
+      draw(s);
+      if (x !== 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+  const set = v => {
+    if (v === open) return;
+    open = v;
+    notch.setAttribute("aria-expanded", v);
+    panel.classList.toggle("on", v); glow.classList.toggle("off", v);
+    say.style.visibility = v ? "hidden" : "";
+    go(v ? openSize() : closedSize());
+  };
+
+  // Hover opens it, as in the app. Touch and keyboard toggle it.
+  let pointer = "", leave;
+  const inside = e => { if (e.pointerType === "mouse") { clearTimeout(leave); set(true); } };
+  const outside = e => { if (e.pointerType === "mouse") leave = setTimeout(() => set(false), 220); };
+  for (const el of [notch, panel]) { el.addEventListener("pointerenter", inside); el.addEventListener("pointerleave", outside); }
+  notch.addEventListener("pointerdown", e => pointer = e.pointerType);
+  notch.addEventListener("click", e => { set(e.detail && pointer === "mouse" ? true : !open); });
+  addEventListener("pointerdown", e => { if (open && e.target !== notch && !panel.contains(e.target)) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+
+  // One pass through the colors, then it settles on blue.
+  const show = (color, text, pulse) => {
+    hero.style.setProperty("--g", `var(--${color})`);
+    breath.classList.toggle("pulse", !!pulse);
+    say.textContent = text;
+  };
+  const rest = () => show("blue", matchMedia("(hover: hover)").matches ? "Move your pointer to the notch" : "Tap the notch");
+  rest();
+  if (!still) [[1600, "white", "Thinking"], [3400, "amber", "Using a tool"], [5400, "green", "Your reply is ready", 1]]
+    .forEach(([ms, ...s]) => setTimeout(() => show(...s), ms)), setTimeout(rest, 9000);
+
+  new ResizeObserver(place).observe(stage);
+  place();
 }
 </script>
 </body>
