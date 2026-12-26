@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 
 <section><div class="wrap">
   <h2>Set it up</h2>
-  <p>Penumbra has no Dock icon. Move your pointer to the notch and it opens. Follow the setup screens, and skip anything marked optional.</p>
+  <p>Penumbra has no Dock icon. Move your pointer to the notch and it opens. Follow the setup tour, and skip anything marked optional.</p>
   <div class="after">
     <div><h3>You don’t need an account or a key</h3><p>By default, Penumbra uses the AI built into your Mac, and your questions stay there. You can add more later in Penumbra’s settings.</p></div>
     <div><h3>You choose what it can use</h3><p>Your Mac asks before Penumbra can use things like your calendar or see your screen. Say no to anything you don’t want, and change your mind in System Settings &gt; Privacy &amp; Security.</p></div>
@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
     <thead><tr><th scope="col">AI option</th><th scope="col">Cost</th><th scope="col">Where your request goes</th></tr></thead>
     <tbody>
       <tr><th scope="row">Built-in Apple model (default)</th><td>Free</td><td>Stays on your Mac</td></tr>
-      <tr><th scope="row">Downloaded local model</th><td>Free, but a large download</td><td>Stays on your Mac</td></tr>
+      <tr><th scope="row">Downloaded local model</th><td>Free, but the download is 2.5 to 18.6 GB, depending on your Mac’s memory</td><td>Stays on your Mac</td></tr>
       <tr><th scope="row">Groq or OpenRouter</th><td>Free options, with limits</td><td>Sent to that company. Free OpenRouter models may keep what you send.</td></tr>
       <tr><th scope="row">Claude, with your own API key</th><td>You pay Anthropic for what you use</td><td>Sent to Anthropic</td></tr>
     </tbody>
@@ -141,7 +141,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 </div></section>
 
 <section><div class="wrap two">
-  <div><h2>Update it</h2><p>Quit Penumbra, download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>. You may need to click <b>Open Anyway</b> and allow permissions again.</p></div>
+  <div><h2>Update it</h2><p>Penumbra shows a notice in the notch when there’s a new version. Quit Penumbra, download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>. You may need to click <b>Open Anyway</b> and allow permissions again. Your settings and tabs stay.</p></div>
   <div><h2>Remove it</h2><p>Delete any keys you added in Penumbra’s settings, quit the app, then drag it from <b>Applications</b> to the Trash.</p>
   <!-- CHECK against the real app: saved data folder name -->
   <p>To delete its saved data too, open Finder, choose <b>Go</b> &gt; <b>Go to Folder</b>, enter <code>~/Library/Application Support/</code> and move the <b>Penumbra</b> folder to the Trash.</p></div>
@@ -151,11 +151,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 
 <script>
 {
-  // Paste the DMG's link here to turn the Download button on. See README.md.
-  const DOWNLOAD_URL = "";
+  // Always serves Penumbra.dmg from the newest release. Set to "" to turn the button off.
+  const DOWNLOAD_URL = "https://github.com/hackerman991/penumbra-site/releases/latest/download/Penumbra.dmg";
   if (DOWNLOAD_URL) {
     const a = document.createElement("a");
     a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL; a.textContent = "Download for Mac";
+    document.getElementById("note").prepend("Version 1.0, 123 MB. ");
     document.getElementById("download").replaceWith(a);
   }
 }
