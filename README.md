@@ -12,7 +12,7 @@ The repository must stay public, or friends can't download from Releases.
 ## Before sending the link to anyone
 
 - Download the DMG from the live page on a clean macOS account and follow the guide exactly.
-- Check the setup steps and the saved data folder's name against the real app.
+- Check the tour steps and the saved data paths in the guide still match the app.
 
 ## Going public later
 

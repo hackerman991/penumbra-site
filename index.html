@@ -40,7 +40,8 @@ section>.wrap>p:first-of-type{margin-top:12px;color:var(--soft)}
 .steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff6f1;display:grid;place-items:center;font-weight:650}
 .steps p{margin-top:4px}
 .why{margin-top:44px;padding:24px 28px;background:var(--paper);border-radius:18px}.why p{margin-top:8px}
-.opts{width:100%;border-collapse:collapse;margin-top:32px;font-size:16px}
+.sub{margin-top:44px}.tour{margin:14px 0 0;padding-left:1.4em;max-width:68ch}.tour li{padding:5px 0 5px 6px}.tour li::marker{font-weight:650}
+.opts{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
 .opts th,.opts td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
 .opts thead th{font-size:15px;color:var(--soft);font-weight:500}.opts tbody th{font-weight:650}
 .after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}.after p{margin-top:8px}
@@ -48,6 +49,7 @@ section>.wrap>p:first-of-type{margin-top:12px;color:var(--soft)}
 .help dl{margin:32px 0 0;display:grid;gap:22px}.help dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-top:20px;border-top:1px solid #4b3d72}
 .help dt{font-weight:650}.help dd{margin:0;color:#e4d9ee}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.two p{margin-top:12px}
+.paths{margin:12px 0 0;padding-left:1.2em}.paths li{padding:3px 0}
 code{font:15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color:var(--soft)}
 @media(max-width:720px){
@@ -113,17 +115,29 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 
 <section><div class="wrap">
   <h2>Set it up</h2>
-  <p>Penumbra has no Dock icon. Move your pointer to the notch and it opens. Follow the setup tour, and skip anything marked optional.</p>
+  <p>Penumbra has no Dock icon. Move your pointer up to the notch, or press <b>Control-Option-Space</b>, and it opens. A short tour starts the first time, and you can skip it.</p>
   <div class="after">
     <div><h3>You don’t need an account or a key</h3><p>By default, Penumbra uses the AI built into your Mac, and your questions stay there. You can add more later in Penumbra’s settings.</p></div>
     <div><h3>You choose what it can use</h3><p>Your Mac asks before Penumbra can use things like your calendar or see your screen. Say no to anything you don’t want, and change your mind in System Settings &gt; Privacy &amp; Security.</p></div>
   </div>
+  <h3 class="sub">What the tour shows you</h3>
+  <ol class="tour">
+    <li><b>Meet Penumbra.</b> How to open the notch.</li>
+    <li><b>Your Mac does the first try.</b> Whether Apple Intelligence is ready. If it’s off, turn it on in System Settings.</li>
+    <li><b>Tabs that come to you.</b> How tabs appear, and how to build, pin and close them.</li>
+    <li><b>A bigger model, still on your Mac.</b> Optional. The download is 2.5 to 18.6 GB, depending on your Mac’s memory.</li>
+    <li><b>A free cloud boost.</b> Optional. Paste a Groq key or connect OpenRouter. What you send to either one leaves your Mac.</li>
+    <li><b>Claude.</b> Optional. If you already use Claude Code, turn on <b>Use my Claude Code</b>. Or paste your own Anthropic API key.</li>
+    <li><b>You’re set.</b> A list of what’s set up, and a button to open Settings.</li>
+  </ol>
+  <h3 class="sub">Where your questions go</h3>
   <table class="opts">
     <thead><tr><th scope="col">AI option</th><th scope="col">Cost</th><th scope="col">Where your request goes</th></tr></thead>
     <tbody>
       <tr><th scope="row">Built-in Apple model (default)</th><td>Free</td><td>Stays on your Mac</td></tr>
       <tr><th scope="row">Downloaded local model</th><td>Free, but the download is 2.5 to 18.6 GB, depending on your Mac’s memory</td><td>Stays on your Mac</td></tr>
       <tr><th scope="row">Groq or OpenRouter</th><td>Free options, with limits</td><td>Sent to that company. Free OpenRouter models may keep what you send.</td></tr>
+      <tr><th scope="row">Claude, with your own Claude Code</th><td>Counts toward your Claude plan’s limits</td><td>Sent to Anthropic</td></tr>
       <tr><th scope="row">Claude, with your own API key</th><td>You pay Anthropic for what you use</td><td>Sent to Anthropic</td></tr>
     </tbody>
   </table>
@@ -135,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
   <dl>
     <div><dt>There’s no Open Anyway button</dt><dd>Double-click Penumbra again, then go straight to Privacy &amp; Security.</dd></div>
     <div><dt>Your Mac says Penumbra is “damaged” or “will damage your computer”</dt><dd>Stop there and send Aarush a screenshot. Don’t try to get around it.</dd></div>
-    <div><dt>It opened, but you can’t see it</dt><dd>Move your pointer to the top middle of the screen.</dd></div>
+    <div><dt>It opened, but you can’t see it</dt><dd>Move your pointer to the top middle of the screen, or press Control-Option-Space.</dd></div>
     <div><dt>Anything else</dt><dd>Message Aarush with what you were doing and a screenshot. Hide anything private first.</dd></div>
   </dl>
 </div></section>
@@ -143,8 +157,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
 <section><div class="wrap two">
   <div><h2>Update it</h2><p>Penumbra shows a notice in the notch when there’s a new version. Quit Penumbra, download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>. You may need to click <b>Open Anyway</b> and allow permissions again. Your settings and tabs stay.</p></div>
   <div><h2>Remove it</h2><p>Delete any keys you added in Penumbra’s settings, quit the app, then drag it from <b>Applications</b> to the Trash.</p>
-  <!-- CHECK against the real app: saved data folder name -->
-  <p>To delete its saved data too, open Finder, choose <b>Go</b> &gt; <b>Go to Folder</b>, enter <code>~/Library/Application Support/</code> and move the <b>Penumbra</b> folder to the Trash.</p></div>
+  <p>To delete its saved data too, open Finder, choose <b>Go</b> &gt; <b>Go to Folder</b>, paste each of these in turn, and move what it finds to the Trash. The second may not exist.</p>
+  <ul class="paths"><li><code>~/Library/Application Support/Penumbra</code></li><li><code>~/Library/Application Support/com.aarush.penumbra</code></li><li><code>~/Library/Preferences/com.aarush.penumbra.plist</code></li></ul></div>
 </div></section>
 </main>
 <footer><div class="wrap">Penumbra is an early test version made by Aarush, so expect some rough edges.</div></footer>
@@ -156,7 +170,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color
   if (DOWNLOAD_URL) {
     const a = document.createElement("a");
     a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL; a.textContent = "Download for Mac";
-    document.getElementById("note").prepend("Version 1.0, 123 MB. ");
+    document.getElementById("note").prepend("Version 1.0, 124 MB. ");
     document.getElementById("download").replaceWith(a);
   }
 }
