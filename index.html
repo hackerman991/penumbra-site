@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penumbra for Mac</title>
+<meta name="description" content="An AI assistant that lives in your Mac's notch. Private alpha.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c1238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffb49a'/%3E%3Ccircle cx='19' cy='14' r='11' fill='%231c1238'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#1c1238;--soft:#5a5070;--paper:#fff8f4;--peach:#ffb49a;--plum:#1c1238;--line:#e9d9d3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:19px;line-height:1.3;letter-spacing:0}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #7a4dff;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* first screen: the notch, casting a penumbra */
+.hero{position:relative;overflow:hidden;color:#fff6f1;text-align:center;background:linear-gradient(#1c1238 0%,#43205f 42%,#a8486f 74%,#ffb49a 100%);padding-bottom:clamp(64px,10vw,120px)}
+.hero svg{display:block;width:100%;height:clamp(230px,36vw,400px)}
+.hero h1{margin-top:clamp(12px,2vw,24px)}
+.hero p{margin:16px auto 0;font-size:clamp(17px,2vw,20px);max-width:44ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:28px;padding:0 30px;border-radius:27px;background:#fff8f4;color:#1c1238;font-weight:650;font-size:18px;text-decoration:none}
+a.btn:hover{background:#ffe3d7}
+.btn[aria-disabled]{background:#1c1238;color:#fff6f1;cursor:default}
+.hero .fine{margin-top:16px;font-size:15px;color:#1c1238;font-weight:500}
+.hero .fine a{font-weight:650}
+
+section{padding-block:clamp(48px,7vw,88px)}
+section>.wrap>p:first-of-type{margin-top:12px;color:var(--soft)}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 0;padding:0;list-style:none}
+.need li{border-top:2px solid var(--ink);padding-top:14px}.need p{margin-top:6px;color:var(--soft);font-size:16px}
+.install{background:#ffe3d7}
+.steps{margin:36px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;grid-auto-flow:row}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff6f1;display:grid;place-items:center;font-weight:650}
+.steps p{margin-top:4px}
+.why{margin-top:44px;padding:24px 28px;background:var(--paper);border-radius:18px}.why p{margin-top:8px}
+.opts{width:100%;border-collapse:collapse;margin-top:32px;font-size:16px}
+.opts th,.opts td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
+.opts thead th{font-size:15px;color:var(--soft);font-weight:500}.opts tbody th{font-weight:650}
+.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}.after p{margin-top:8px}
+.help{background:var(--plum);color:#fff6f1}
+.help dl{margin:32px 0 0;display:grid;gap:22px}.help dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-top:20px;border-top:1px solid #4b3d72}
+.help dt{font-weight:650}.help dd{margin:0;color:#e4d9ee}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.two p{margin-top:12px}
+code{font:15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color:var(--soft)}
+@media(max-width:720px){
+ .need,.steps,.after,.two{grid-template-columns:minmax(0,1fr)}.two{gap:36px}
+ .help dl div{grid-template-columns:minmax(0,1fr);gap:6px}
+ .opts thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .opts,.opts tbody{display:block}
+ .opts tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.opts th,.opts td{display:block;border:0;padding:0}.opts td{color:var(--soft)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="g" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd9c4" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9f8a" stop-opacity=".45"/><stop offset="1" stop-color="#a8486f" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="600" cy="20" rx="520" ry="370" fill="url(#g)"/>
+    <ellipse cx="600" cy="0" rx="330" ry="215" fill="#43205f" opacity=".28"/>
+    <ellipse cx="600" cy="0" rx="275" ry="180" fill="#2c1748" opacity=".5"/>
+    <rect width="1200" height="30" fill="#120a26"/>
+    <path d="M428 30c14 0 22 8 22 22v62c0 24 14 38 38 38h224c24 0 38-14 38-38V52c0-14 8-22 22-22z" fill="#120a26"/>
+    <circle cx="600" cy="15" r="5" fill="#2f2352"/>
+    <g fill="none" stroke-linecap="round" stroke-width="9">
+      <path d="M494 78h120" stroke="#ffb49a"/><path d="M494 104h190" stroke="#6d5b99"/>
+    </g>
+    <circle cx="694" cy="78" r="12" fill="#ffb49a"/><circle cx="698" cy="75" r="9" fill="#120a26"/>
+  </svg>
+  <div class="wrap">
+    <h1>Penumbra</h1>
+    <p>An AI assistant that lives in your Mac’s notch and builds its own tabs.</p>
+    <span class="btn" id="download" role="link" aria-disabled="true">Download coming soon</span>
+    <p class="fine" id="note">Private alpha for friends. <a href="#install">See how to install it</a></p>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <h2>Check your Mac first</h2>
+  <p>Open the Apple menu &gt; <b>About This Mac</b>. You need all three of these.</p>
+  <ul class="need">
+    <li><h3>An Apple chip</h3><p>M1 or later. Intel Macs won’t work.</p></li>
+    <li><h3>macOS 27 or later</h3><p>To update, go to System Settings &gt; General &gt; Software Update.</p></li>
+    <li><h3>Apple Intelligence turned on</h3><p>Find it in the System Settings sidebar. If you’ve just turned it on, it may need time to finish downloading.</p></li>
+  </ul>
+</div></section>
+
+<section class="install" id="install"><div class="wrap">
+  <h2>Install it</h2>
+  <p>Your Mac will block Penumbra the first time you open it. That’s expected, and these steps get you past it.</p>
+  <ol class="steps">
+    <li><div><h3>Download Penumbra</h3><p>Use the button on this page, and only if Aarush sent you here.</p></div></li>
+    <li><div><h3>Move it to Applications</h3><p>Open the downloaded file and drag <b>Penumbra</b> into your <b>Applications</b> folder.</p></div></li>
+    <li><div><h3>Try to open it</h3><p>In <b>Applications</b>, double-click <b>Penumbra</b>. Your Mac will show a warning.</p></div></li>
+    <li><div><h3>Click Done</h3><p>Don’t click <b>Move to Trash</b>.</p></div></li>
+    <li><div><h3>Open Privacy &amp; Security</h3><p>Go to the Apple menu &gt; <b>System Settings</b> &gt; <b>Privacy &amp; Security</b>, then scroll down to <b>Security</b>.</p></div></li>
+    <li><div><h3>Click Open Anyway</h3><p>It’s next to the message about Penumbra, and only stays for about an hour after step 3.</p></div></li>
+    <li><div><h3>Enter your Mac password</h3><p>If the warning appears once more, click <b>Open</b>. After that, Penumbra opens normally.</p></div></li>
+  </ol>
+  <div class="why"><h3>Why does my Mac block it?</h3><p>Apple checks apps from developers in its paid program, and this early version hasn’t been through that check. Your Mac can’t vouch for it, so you’re trusting Aarush instead. Only do this for apps from someone you know.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Set it up</h2>
+  <p>Penumbra has no Dock icon. Move your pointer to the notch and it opens. Follow the setup screens, and skip anything marked optional.</p>
+  <div class="after">
+    <div><h3>You don’t need an account or a key</h3><p>By default, Penumbra uses the AI built into your Mac, and your questions stay there. You can add more later in Penumbra’s settings.</p></div>
+    <div><h3>You choose what it can use</h3><p>Your Mac asks before Penumbra can use things like your calendar or see your screen. Say no to anything you don’t want, and change your mind in System Settings &gt; Privacy &amp; Security.</p></div>
+  </div>
+  <table class="opts">
+    <thead><tr><th scope="col">AI option</th><th scope="col">Cost</th><th scope="col">Where your request goes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Built-in Apple model (default)</th><td>Free</td><td>Stays on your Mac</td></tr>
+      <tr><th scope="row">Downloaded local model</th><td>Free, but a large download</td><td>Stays on your Mac</td></tr>
+      <tr><th scope="row">Groq or OpenRouter</th><td>Free options, with limits</td><td>Sent to that company. Free OpenRouter models may keep what you send.</td></tr>
+      <tr><th scope="row">Claude, with your own API key</th><td>You pay Anthropic for what you use</td><td>Sent to Anthropic</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:20px">If you connect an online option, don’t use it for anything you want to keep private.</p>
+</div></section>
+
+<section class="help"><div class="wrap">
+  <h2>If something goes wrong</h2>
+  <dl>
+    <div><dt>There’s no Open Anyway button</dt><dd>Double-click Penumbra again, then go straight to Privacy &amp; Security.</dd></div>
+    <div><dt>Your Mac says Penumbra is “damaged” or “will damage your computer”</dt><dd>Stop there and send Aarush a screenshot. Don’t try to get around it.</dd></div>
+    <div><dt>It opened, but you can’t see it</dt><dd>Move your pointer to the top middle of the screen.</dd></div>
+    <div><dt>Anything else</dt><dd>Message Aarush with what you were doing and a screenshot. Hide anything private first.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="wrap two">
+  <div><h2>Update it</h2><p>Quit Penumbra, download the new version from this page, drag it into <b>Applications</b> and choose <b>Replace</b>. You may need to click <b>Open Anyway</b> and allow permissions again.</p></div>
+  <div><h2>Remove it</h2><p>Delete any keys you added in Penumbra’s settings, quit the app, then drag it from <b>Applications</b> to the Trash.</p>
+  <!-- CHECK against the real app: saved data folder name -->
+  <p>To delete its saved data too, open Finder, choose <b>Go</b> &gt; <b>Go to Folder</b>, enter <code>~/Library/Application Support/</code> and move the <b>Penumbra</b> folder to the Trash.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">Penumbra is an early test version made by Aarush, so expect some rough edges.</div></footer>
+
+<script>
+{
+  // Paste the DMG's link here to turn the Download button on. See README.md.
+  const DOWNLOAD_URL = "";
+  if (DOWNLOAD_URL) {
+    const a = document.createElement("a");
+    a.id = "download"; a.className = "btn"; a.href = DOWNLOAD_URL; a.textContent = "Download for Mac";
+    document.getElementById("download").replaceWith(a);
+  }
+}
+</script>
+</body>
+</html>
